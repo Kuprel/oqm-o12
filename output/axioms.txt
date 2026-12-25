@@ -1,0 +1,32 @@
+# Axiom report, 24 December 2026: Lean 4.37.1 run on a scratch file outside the repository, with
+# the modules compiled as recorded in build.txt importable. Apart from comments, the scratch file
+# was:
+#
+#   import Solution
+#   #check (O12.counterexample : O12.Counterexample)
+#   #check (O12.tripletConjecture_false : ¬ O12.TripletConjecture)
+#   #print axioms O12.counterexample
+#   #print axioms O12.tripletConjecture_false
+#   #print axioms O12.Witness.global_max
+#   #print axioms O12.Witness.local_max
+#   #print axioms O12.Witness.hotter_smaller
+#   #print axioms O12.Witness.stationary
+#   #print axioms O12.Witness.gap
+#   #print axioms O12.Witness.nonempty_modeExpansion
+#   #print axioms O12.Witness.b_eq
+#   #print axioms O12.Witness.triplets
+#
+# The first two theorems are the ones compared by Comparator (lean/comparator.json); the others are
+# theorems about the named witness. Lean's complete output follows.
+O12.counterexample : O12.Counterexample
+O12.tripletConjecture_false : ¬O12.TripletConjecture
+'O12.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.Witness.global_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.Witness.local_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.Witness.hotter_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.Witness.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.Witness.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.Witness.nonempty_modeExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.Witness.b_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.Witness.triplets' depends on axioms: [propext, Classical.choice, Quot.sound]

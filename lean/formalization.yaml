@@ -1,0 +1,260 @@
+version: "v0.4"
+
+project:
+  name: "A four-level counterexample to the triplet conjecture for the Markovian Mpemba effect"
+  description: >-
+    Avitan, Factor and Gelbwaser-Klimovsky (arXiv:2603.04567, 2026) conjectured that an N-level
+    system relaxing under a Pauli master equation whose rates obey detailed balance shows no
+    Markovian Mpemba effect if every triplet of its levels violates their three-level necessary
+    conditions (their Eq. (3)). The effect is taken in the sense of Lu and Raz: the coefficient b2
+    of the thermal initial state on the slowest relaxation mode has, in absolute value and as a
+    function of the initial inverse temperature, a maximum away from the bath's. The conjecture is
+    entry O12 of the Open Quantum Problems catalogue. The Lean development proves it false with the
+    four-level counterexample claimed by The Omega Institute in a GitHub pull request (2026):
+    energies (0, 1, 2, 64) log 16, bath inverse temperature 1 and explicit rates. All four triplets
+    violate Eq. (3). The generator has the simple slowest nonzero eigenvalue -1, with left
+    eigenvector g - μ for g = (0, 1, 2/3, 8/15), and its other two eigenvalues lie below -2. A mode
+    expansion of the thermal states exists. In every mode expansion |b2| has a local maximum at an
+    initial inverse temperature strictly between 0 and the bath's, and there are two initial states
+    hotter than the bath of which the hotter one has the strictly smaller |b2|. The proof uses exact
+    rational bounds, a quadratic-form estimate on the plane where both left eigenvectors vanish,
+    Mathlib's spectral theorem for the generator symmetrized by detailed balance, and a closed form
+    of the slow overlap in x = 16^(-β) compared at three exact points. The witness uses an extreme
+    energy scale (the top level has Boltzmann weight 16^-64 at the bath temperature) and the effect
+    is small.
+  authors:
+    - "Brett Kuprel"
+  responsible_maintainers:
+    - "Brett Kuprel"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "cond-mat.stat-mech"
+    - "math.PR"
+  msc2020:
+    - "82C31"
+    - "60J27"
+    - "81S22"
+    - "15A18"
+
+sources:
+  - title: >-
+      Settle Avitan–Factor–Gelbwaser-Klimovsky 2026: a four-level system whose triplets all violate
+      the three-level conditions yet shows the Markovian Mpemba effect (arXiv:2603.04567)
+    authors:
+      - "The Omega Institute"
+    id: "https://github.com/the-omega-institute/trureturing/pull/17892"
+    type: "web discussion"
+    location: >-
+      the-omega-institute/trureturing on GitHub, pull request #17892, merged 16 October 2026 as
+      commit 9905a19eda9c3b20647021fc1fa2cc2ac24bb856, and preregistered in issue #17871
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      The claimed counterexample that this repository formalizes, hence formalizes. The energies
+      (0, 1, 2, 64) log 16, the bath inverse temperature 1, the vector g, the rates, the bounds
+      3/50 < μ < 1/16, the two inverse temperatures with 16^(-β) = 1023/1024 and 127/128, and the
+      plan of the spectral certificate (the left eigenvectors 1 and g - μ, and the rest of the
+      spectrum on the plane where both vanish) are theirs. The pull request credits the candidate
+      and the counterexample family (top level at n log 16 for n ≥ 42) to an automated search step
+      of the institute's pipeline (a ChatGPT Pro task, according to issue #17871), and the module
+      design and the spectral certificate to its orchestrating agent (Claude Code), which also made
+      the exact checks of the witness; the issue fixes n = 64 for the Lean witness. It is a pull
+      request, not a paper or preprint, and it is not peer reviewed. The Lean proof follows their
+      witness and plan but not all the steps outlined in the pull request: the eigenvalues on that
+      plane are bounded by a quadratic-form estimate instead of the trace and determinant of the
+      2x2 block, the existence of a mode expansion comes from the spectral theorem, and the effect
+      is stated as in the OQM entry (a local maximum of |b2| in every mode expansion), together
+      with a form close to the hot-side case of the pull request's own (there are two initial
+      states hotter than the bath of which the hotter has the strictly smaller |b2|). The pull
+      request's own Lean file was not used.
+  - title: "Necessary conditions for the Markovian Mpemba effect"
+    authors:
+      - "Ido Avitan"
+      - "Roee Factor"
+      - "David Gelbwaser-Klimovsky"
+    id: "arXiv:2603.04567"
+    type: "paper"
+    location: >-
+      version 2 (17 December 2026): Eqs. (1)-(3), the triplets in the subsection "Mpemba effect on
+      N-level systems", and the conjecture in the subsection "Numerics for baths at any
+      temperature"; version 1 (4 March 2026) states the conjecture in the same words
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of the problem: the master equation with detailed balance (Eq. (1)), the mode
+      expansion (Eq. (2)), the three-level conditions (Eq. (3)), the triplets with the original
+      rates, and the conjecture that TripletConjecture transcribes and this repository refutes. The
+      paper does not contain or discuss the counterexample, so it supplies the question and its
+      definitions rather than the recorded result; hence background. Version 2 adds the assumption
+      that no levels are nearly degenerate, which the witness meets (O12.Witness.gap), and states
+      the criterion as d b2 / d β_in = 0 at some β_in other than the bath's, which the package also
+      proves for the witness (O12.Witness.stationary).
+  - title: "Nonequilibrium thermodynamics of the Markovian Mpemba effect and its inverse"
+    authors:
+      - "Zhiyue Lu"
+      - "Oren Raz"
+    id: "arXiv:1609.05271"
+    type: "paper"
+    location: "Proceedings of the National Academy of Sciences 114, 5083 (2017)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Relates the Markovian Mpemba effect to the dependence of the slowest-mode coefficient b2 on
+      the initial temperature. MpembaEffect uses this criterion, as the OQM entry and the paper of
+      Avitan, Factor and Gelbwaser-Klimovsky do; the paper supplies context, not the result.
+  - title: "O12: Triplet reduction for the Markovian Mpemba effect"
+    id: "https://openquantumproblems.com/p/O12"
+    type: "web discussion"
+    location: "Open Quantum Problems catalogue, entry O12 (status: claimed solved)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The catalogue entry whose question is formalized: the |b2| criterion ("has a maximum at some
+      β_in other than β_b") and Eq. (3) applied to every triplet with the original rates. It lists
+      the pull request of The Omega Institute as a claimed solution and reports an exact
+      recomputation of the counterexample; it did not check the pull request's Lean file. It
+      supplies the formulation, not the result.
+
+related_formalizations:
+  - id: >-
+      https://github.com/the-omega-institute/trureturing/blob/9905a19eda9c3b20647021fc1fa2cc2ac24bb856/D5/S3/StatisticalMechanics/MarkovMpembaTripletRefutation.lean
+    relationship: "independent"
+    note: >-
+      The Omega Institute's own Lean formalization of the refutation, added in pull request #17892.
+      It was not used here, and this repository does not depend on it. According to the pull
+      request, its statement takes the effect to be two initial temperatures on the same side of
+      the bath temperature, of which the one farther from it has the smaller overlap with a simple
+      slow left eigenvector: on the hot side the hotter one, on the cold side the colder one. Here
+      the effect is a local maximum of |b2| in a mode expansion, as in the OQM entry, and a form
+      close to the hot-side case of that pair form is part of Counterexample. The two developments
+      were not compared.
+
+status:
+  scope: >-
+    The compared theorems are O12.tripletConjecture_false : ¬ O12.TripletConjecture and
+    O12.counterexample : O12.Counterexample. TripletConjecture quantifies over all N ≥ 3, strictly
+    increasing energies, bath inverse temperatures βb > 0 and strictly positive rates with detailed
+    balance, and concludes that if every triplet violates Eq. (3) then no mode expansion has |b2|
+    with a local maximum at some β > 0 with β ≠ βb. A mode expansion is a basis of eigenvectors of
+    the generator with eigenvalues ordered 0 = λ1 > λ2 > λ3 ≥ ... together with the coefficients
+    b_k(β) of every thermal state; a system with λ2 = λ3 has none and so counts as showing no
+    effect. The effect is the |b2| criterion of Lu and Raz; the time evolution p(t) is not
+    formalized. Counterexample states that some four-level system satisfies every hypothesis of the
+    conjecture and has a mode expansion, and that in every mode expansion |b2| has a local maximum
+    strictly between 0 and βb and there are two initial states hotter than the bath of which the
+    hotter has the strictly smaller |b2|. O12.counterexample proves it with the explicit system
+    O12.Witness.E, O12.Witness.rate and βb = 1, for which the package also proves a global maximum
+    of |b2| over β ≥ 0 strictly between 0 and βb (O12.Witness.global_max) and a point with b2 ≠ 0
+    and derivative zero (O12.Witness.stationary). Not formalized: whether counterexamples exist with
+    moderate parameters, and whether this one is physically realizable or robust. The paper's
+    zero-temperature theorem is not affected.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  gaps: >-
+    The time evolution is not formalized: the effect is defined by the |b2| criterion of the entry.
+    The size of the effect (|b2| rises about 0.07% above its infinite-temperature value) and the
+    position of its maximum (an initial temperature about 370 times the bath's) are numerical
+    observations, not theorems. No human expert has reviewed the statement or the proof.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-6"
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Anthropic's Claude, running as Claude Code agents under the direction of Brett Kuprel,
+        wrote the Lean statement, the proofs, the README and this metadata on 24 December 2026. The
+        statement was written first, from the OQM entry and the paper's source, and a separate
+        review agent compared it with the paper, including numerical tests of the transcription of
+        Eq. (3), before any proof existed; it was then fixed. A proving agent wrote the proofs
+        against the fixed statement, and a separate audit agent rebuilt the package from a clean
+        copy, checked the axioms, replayed every module with leanchecker and reviewed fidelity. The
+        package was then ported from Lean 4.33.0 to Lean 4.37.1 with the module system, and a
+        separate verification agent checked the port. Model roles: claude-opus-5-6 wrote the
+        statement (in the coordinating session), the proof plan given to the proving agent and the
+        proofs, and did the statement review and the Lean 4.33.0 audit; claude-opus-5-5 made the
+        port, wrote the README and this metadata, and did the verification of the port. Lean ran
+        through wrapper scripts, with warnings as errors for every proof module; Python with exact
+        rational arithmetic was used for numerical checks.
+      cost:
+        wall_time: >-
+          about 3 hours of elapsed time on 24 December 2026, from the statement to these documents
+        spend_usd: "not tracked"
+        hardware: "a local Linux workstation for Lean; the models ran on Anthropic's service"
+      prompting_notes: >-
+        The agents were given the catalogue entry, the paper's source, a proof plan based on the
+        issue and the pull request of The Omega Institute, and fixed rules: no sorry, admit,
+        axiom or native_decide, no dependence on axioms other than propext, Classical.choice and
+        Quot.sound, no notation or instances that change a statement, and no change to the
+        statement file after its review.
+  spend_usd: "not tracked"
+  notes: >-
+    AI assistance was material: Claude wrote all the Lean code and all the documents. Brett Kuprel
+    directed the work and is the human author and maintainer. No human expert has reviewed the
+    statement, the proofs or the documents. The counterexample is credited to The Omega Institute
+    and the conjecture to Avitan, Factor and Gelbwaser-Klimovsky.
+
+fidelity:
+  divergences: >-
+    (1) The effect is the |b2| criterion, read as a non-strict local maximum (IsLocalMax) at some
+    β > 0 with β ≠ βb, in some mode expansion; the entry says "has a maximum". For the witness the
+    package also proves a global maximum over all β ≥ 0 (O12.Witness.global_max) and a point where
+    b2 is nonzero with derivative zero (O12.Witness.stationary), the form of the criterion in
+    version 2 of the paper; these two theorems are not compared by Comparator. Counterexample also
+    contains a strict form: a hotter initial state with strictly smaller |b2|. (2) Only β > 0
+    counts, the rates must be strictly positive, and a system with λ2 = λ3 has no mode expansion;
+    each of these narrows the conjecture, so refuting it is stronger. (3) Version 2 of the paper
+    assumes that no levels are nearly degenerate. TripletConjecture has no such hypothesis, but all
+    level gaps of the witness are at least log 16, about 2.77 in units of 1/βb (O12.Witness.gap).
+    (4) The witness uses an extreme energy scale and the effect is small; nothing is claimed about
+    moderate parameters, physical realizability or robustness, which the supplement of version 2
+    of the paper lists among the questions to ask of any counterexample.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Checks by AI agents only (Claude Code agents other than the proving agent). Before the proofs,
+    a review agent (claude-opus-5-6) compared the statement with the paper (index order, signs and
+    the constants C_ij) and tested the transcription of Eq. (3) on about 470,000 random three-level
+    systems against the geometric criterion of the paper's supplement. After the proofs, an audit
+    agent (claude-opus-5-6) rebuilt the Lean 4.33.0 package from a clean copy with warnings as
+    errors, checked the axioms, replayed every module with leanchecker, and reviewed fidelity,
+    including an exact rational recomputation of the witness from the entry's text. After the port
+    to Lean 4.37.1, the strict build and the axiom check were repeated (output/build.txt,
+    output/axioms.txt), and a verification agent (claude-opus-5-5) rebuilt the ported package from
+    a fresh copy with warnings as errors, checked the axioms, replayed every module with
+    leanchecker 4.37.1 (output/clean-check.txt), and compared the port with the Lean 4.33.0
+    version and the documents with their sources. No human review is claimed.
+
+alignment:
+  namespace: "O12"
+  statements:
+    - source: >-
+        The conjecture of Avitan, Factor and Gelbwaser-Klimovsky (arXiv:2603.04567, subsection
+        "Numerics for baths at any temperature"), as posed in OQM entry O12, is false
+      lean: "O12.tripletConjecture_false"
+      module: "O12.Main"
+      status: "proved"
+      note: >-
+        TripletConjecture transcribes the conjecture; the theorem proves its negation, from
+        O12.counterexample.
+    - source: >-
+        The four-level counterexample of The Omega Institute (trureturing pull request #17892)
+      lean: "O12.counterexample"
+      module: "O12.Main"
+      status: "proved"
+      note: "Proved with the energies O12.Witness.E, the rates O12.Witness.rate and βb = 1."
+
+acknowledgements: >-
+  Ido Avitan, Roee Factor and David Gelbwaser-Klimovsky for the conjecture; The Omega Institute for
+  the counterexample; Zhiyue Lu and Oren Raz for the criterion; the Open Quantum Problems catalogue
+  for the formulation of the question; Lean and Mathlib.

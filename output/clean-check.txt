@@ -1,0 +1,42 @@
+# Clean-room check of this repository's Lean sources with Lean 4.37.1 against Mathlib v4.37.1
+# (commit 58f6e1ab), 24 December 2026. It was run by a verification agent separate from the agents
+# that wrote and ported the proofs, with the campaign's clean-room script, not with lean/build.sh.
+# The script copied the .lean files of lean/ to a new directory and then
+#   1. searched them for forbidden words (sorry, admit, native_decide, axiom, opaque,
+#      implemented_by, extern, unsafe, macro, elab and others), ignoring the lines of
+#      Challenge.lean that contain `sorry`: nothing was found;
+#   2. compiled every module, after the modules it imports, by plain
+#      `lean -j1 -DautoImplicit=false -DwarningAsError=true`; Challenge.lean was compiled without
+#      -DwarningAsError and had to print no warning other than its two `sorry`s;
+#   3. printed the axioms of the two compared theorems from a file that imports Solution;
+#   4. replayed every module in Lean's kernel with leanchecker 4.37.1.
+# The script's report follows (without its line naming the build directory), then every message
+# that Lean and leanchecker printed. Times are wall-clock seconds, including waits for a free slot
+# on a shared machine. The checked sources are byte-identical to the .lean files of this version.
+== forbidden constructs (Challenge.lean is expected to contain sorry)
+== strict build of 8 modules, 1060 lines
+ok   Challenge (5 s)
+ok   O12/Defs (8 s)
+ok   O12/Modes (7 s)
+ok   O12/Witness (18 s)
+ok   O12/Spectrum (27 s)
+ok   O12/Overlap (9 s)
+ok   O12/Main (5 s)
+ok   Solution (4 s)
+== axioms (through Solution)
+'O12.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+== kernel replay (leanchecker 4.37.1)
+replayed O12.Defs (11 s)
+replayed O12.Main (11 s)
+replayed O12.Modes (12 s)
+replayed O12.Overlap (12 s)
+replayed O12.Spectrum (13 s)
+replayed O12.Witness (12 s)
+replayed Challenge (12 s)
+replayed Solution (12 s)
+PASS
+== messages printed by Lean and leanchecker (the logs of the other seven modules and of all eight
+== replays are empty)
+Challenge.lean:108:8: warning: declaration uses `sorry`
+Challenge.lean:114:8: warning: declaration uses `sorry`

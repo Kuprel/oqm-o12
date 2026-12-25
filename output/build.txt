@@ -1,0 +1,17 @@
+# Strict build of this repository's Lean sources with Lean 4.37.1 against Mathlib v4.37.1
+# (commit 58f6e1ab), 24 December 2026. Each module was compiled on its own by plain `lean -j1
+# -DautoImplicit=false -DwarningAsError=true`, one after another in the order below, with the
+# modules compiled before it importable. Challenge.lean, which states the two theorems with `sorry`
+# on purpose, was compiled without -DwarningAsError. These are the flags of step 1 of
+# lean/build.sh; the runs went through the campaign's compile wrapper, not through build.sh itself.
+# Every message Lean printed is shown. Times are Lean's own run times.
+O12.Defs: ok (7.3 s)
+O12.Modes: ok (7.3 s)
+O12.Witness: ok (18.9 s)
+O12.Spectrum: ok (49.2 s)
+O12.Overlap: ok (9.1 s)
+O12.Main: ok (7.1 s)
+Solution: ok (7.1 s)
+Challenge.lean:108:8: warning: declaration uses `sorry`
+Challenge.lean:114:8: warning: declaration uses `sorry`
+Challenge: ok (6.1 s)
