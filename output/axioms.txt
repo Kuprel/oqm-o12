@@ -1,32 +1,52 @@
-# Axiom report, 24 December 2026: Lean 4.37.1 run on a scratch file outside the repository, with
-# the modules compiled as recorded in build.txt importable. Apart from comments, the scratch file
-# was:
+# Axiom report, 25 December 2026 (version 2): Lean 4.37.1 run by the clean-room script recorded
+# in replay.txt, on a scratch file outside the repository, with the freshly compiled modules
+# importable. The scratch file was:
 #
 #   import Solution
-#   #check (O12.counterexample : O12.Counterexample)
-#   #check (O12.tripletConjecture_false : ¬ O12.TripletConjecture)
 #   #print axioms O12.counterexample
 #   #print axioms O12.tripletConjecture_false
-#   #print axioms O12.Witness.global_max
-#   #print axioms O12.Witness.local_max
-#   #print axioms O12.Witness.hotter_smaller
-#   #print axioms O12.Witness.stationary
-#   #print axioms O12.Witness.gap
-#   #print axioms O12.Witness.nonempty_modeExpansion
-#   #print axioms O12.Witness.b_eq
-#   #print axioms O12.Witness.triplets
+#   #print axioms O12.masterEquation
+#   #print axioms O12.flowModeExpansion
+#   #print axioms O12.slowestMode
+#   #print axioms O12.criterionIffNorm
+#   #print axioms O12.criterionIffRelEntropy
+#   #print axioms O12.counterexampleDist
+#   #print axioms O12.tripletConjectureNorm_false
+#   #print axioms O12.tripletConjectureRelEntropy_false
+#   #print axioms O12.counterexampleGlobalMax
+#   #print axioms O12.counterexampleStationary
+#   #print axioms O12.tripletConjectureGlobalMax_false
+#   #print axioms O12.tripletConjectureStationary_false
+#   #print axioms O12.noPlateau
+#   #print axioms O12.localMaxIffPair
+#   #print axioms O12.tripletConjectureV2_false
+#   #print axioms O12.tripletConjectureV2GlobalMax_false
+#   #print axioms O12.tripletConjectureV2Norm_false
+#   #print axioms O12.tripletConjectureV2RelEntropy_false
+#   #print axioms O12.counterexampleRateGap
+#   #print axioms O12.witnessFigures
 #
-# The first two theorems are the ones compared by Comparator (lean/comparator.json); the others are
-# theorems about the named witness. Lean's complete output follows.
-O12.counterexample : O12.Counterexample
-O12.tripletConjecture_false : ¬O12.TripletConjecture
+# These are the 22 theorems compared by Comparator (lean/comparator.json). Lean's complete output
+# follows.
 'O12.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
 'O12.tripletConjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
-'O12.Witness.global_max' depends on axioms: [propext, Classical.choice, Quot.sound]
-'O12.Witness.local_max' depends on axioms: [propext, Classical.choice, Quot.sound]
-'O12.Witness.hotter_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
-'O12.Witness.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'O12.Witness.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'O12.Witness.nonempty_modeExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'O12.Witness.b_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'O12.Witness.triplets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.masterEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.flowModeExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.slowestMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.criterionIffNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.criterionIffRelEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.counterexampleDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureNorm_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureRelEntropy_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.counterexampleGlobalMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.counterexampleStationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureGlobalMax_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureStationary_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.noPlateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.localMaxIffPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureV2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureV2GlobalMax_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureV2Norm_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureV2RelEntropy_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.counterexampleRateGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.witnessFigures' depends on axioms: [propext, Classical.choice, Quot.sound]

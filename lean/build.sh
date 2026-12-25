@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build this package with plain lean against a prebuilt Mathlib v4.37.1, without lake. Then print
-# the axioms of the two theorems compared by Comparator and replay every module in Lean's kernel
+# the axioms of the 22 theorems compared by Comparator and replay every module in Lean's kernel
 # (leanchecker). The defaults are paths on the machine where the proof was checked; override them:
 #   LEAN   the lean 4.37.1 binary (leanchecker is taken from the same directory)
 #   PKG    a directory whose subdirectories are built lake packages (mathlib, batteries, ...), for
@@ -24,9 +24,11 @@ export LEAN_PATH=$PWD/build:${EXTRA}$(ls -d "$PKG"/*/.lake/build/lib/lean | tr '
 "$LEAN" --version
 
 # 1. Compile every module, in dependency order, with warnings as errors. Challenge.lean states the
-# two theorems with `sorry` on purpose, so it is compiled without that flag, and its output may
-# contain only the two warnings "declaration uses `sorry`".
-MODS="O12.Defs O12.Modes O12.Witness O12.Spectrum O12.Overlap O12.Main Challenge Solution"
+# 22 theorems with `sorry` on purpose, so it is compiled without that flag, and its output may
+# contain only the 22 warnings "declaration uses `sorry`".
+MODS="O12.Defs O12.DefsMore O12.Modes O12.Witness O12.Spectrum O12.Overlap O12.Main O12.MoreBounds
+O12.MoreFlow O12.MorePlateau O12.MoreDistance O12.MoreWitness O12.MoreNumerics O12.MoreScale
+O12.MainMore Challenge Solution"
 for M in $MODS; do
   F=${M//.//}
   WAE=true; [ "$M" = Challenge ] && WAE=false
@@ -42,7 +44,14 @@ done
 
 # 2. Print the axioms of the compared theorems, reached through Solution, and check that they are
 # among propext, Classical.choice and Quot.sound. The check file is written outside the repository.
-THMS="O12.counterexample O12.tripletConjecture_false"
+THMS="O12.counterexample O12.tripletConjecture_false O12.masterEquation O12.flowModeExpansion
+O12.slowestMode O12.criterionIffNorm O12.criterionIffRelEntropy O12.counterexampleDist
+O12.tripletConjectureNorm_false O12.tripletConjectureRelEntropy_false O12.counterexampleGlobalMax
+O12.counterexampleStationary O12.tripletConjectureGlobalMax_false
+O12.tripletConjectureStationary_false O12.noPlateau O12.localMaxIffPair
+O12.tripletConjectureV2_false O12.tripletConjectureV2GlobalMax_false
+O12.tripletConjectureV2Norm_false O12.tripletConjectureV2RelEntropy_false O12.counterexampleRateGap
+O12.witnessFigures"
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/o12-axioms.XXXXXX")
 trap 'rm -rf "$TMP"' EXIT
 { echo "import Solution"; for T in $THMS; do echo "#print axioms $T"; done; } > "$TMP/Axioms.lean"

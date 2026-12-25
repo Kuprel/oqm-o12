@@ -1,17 +1,48 @@
-# Strict build of this repository's Lean sources with Lean 4.37.1 against Mathlib v4.37.1
-# (commit 58f6e1ab), 24 December 2026. Each module was compiled on its own by plain `lean -j1
-# -DautoImplicit=false -DwarningAsError=true`, one after another in the order below, with the
-# modules compiled before it importable. Challenge.lean, which states the two theorems with `sorry`
-# on purpose, was compiled without -DwarningAsError. These are the flags of step 1 of
-# lean/build.sh; the runs went through the campaign's compile wrapper, not through build.sh itself.
-# Every message Lean printed is shown. Times are Lean's own run times.
-O12.Defs: ok (5.6 s)
-O12.Modes: ok (6.7 s)
-O12.Witness: ok (14.5 s)
-O12.Spectrum: ok (30.6 s)
-O12.Overlap: ok (8.5 s)
-O12.Main: ok (5.9 s)
-Solution: ok (4.3 s)
-Challenge.lean:110:8: warning: declaration uses `sorry`
-Challenge.lean:116:8: warning: declaration uses `sorry`
-Challenge: ok (4.7 s)
+# Strict build of this repository's Lean sources (version 2) with Lean 4.37.1 against Mathlib
+# v4.37.1 (commit 58f6e1ab), 25 December 2026, from the clean-room run recorded in replay.txt.
+# Each module was compiled on its own by plain `lean -j1 -DautoImplicit=false
+# -DwarningAsError=true`, after the modules it imports (up to three at a time), in the order below,
+# with the modules compiled before it importable. Challenge.lean, which states the 22 theorems with
+# `sorry` on purpose, was compiled without -DwarningAsError. These are the flags of step 1 of
+# lean/build.sh; the run went through the campaign's clean-room script, not through build.sh
+# itself. Every message Lean printed is shown; the other 16 modules printed nothing. Times are
+# wall-clock seconds, including waits for a free slot on a shared machine.
+O12.Defs: ok (25 s)
+O12.DefsMore: ok (6 s)
+Challenge.lean:506:8: warning: declaration uses `sorry`
+Challenge.lean:512:8: warning: declaration uses `sorry`
+Challenge.lean:521:8: warning: declaration uses `sorry`
+Challenge.lean:525:8: warning: declaration uses `sorry`
+Challenge.lean:529:8: warning: declaration uses `sorry`
+Challenge.lean:533:8: warning: declaration uses `sorry`
+Challenge.lean:537:8: warning: declaration uses `sorry`
+Challenge.lean:541:8: warning: declaration uses `sorry`
+Challenge.lean:545:8: warning: declaration uses `sorry`
+Challenge.lean:549:8: warning: declaration uses `sorry`
+Challenge.lean:553:8: warning: declaration uses `sorry`
+Challenge.lean:557:8: warning: declaration uses `sorry`
+Challenge.lean:561:8: warning: declaration uses `sorry`
+Challenge.lean:565:8: warning: declaration uses `sorry`
+Challenge.lean:570:8: warning: declaration uses `sorry`
+Challenge.lean:575:8: warning: declaration uses `sorry`
+Challenge.lean:579:8: warning: declaration uses `sorry`
+Challenge.lean:584:8: warning: declaration uses `sorry`
+Challenge.lean:589:8: warning: declaration uses `sorry`
+Challenge.lean:594:8: warning: declaration uses `sorry`
+Challenge.lean:598:8: warning: declaration uses `sorry`
+Challenge.lean:603:8: warning: declaration uses `sorry`
+Challenge: ok (36 s)
+O12.MoreFlow: ok (11 s)
+O12.Witness: ok (16 s)
+O12.Modes: ok (30 s)
+O12.Spectrum: ok (49 s)
+O12.Overlap: ok (12 s)
+O12.Main: ok (9 s)
+O12.MorePlateau: ok (73 s)
+O12.MoreBounds: ok (15 s)
+O12.MoreDistance: ok (20 s)
+O12.MoreNumerics: ok (35 s)
+O12.MoreWitness: ok (64 s)
+O12.MoreScale: ok (65 s)
+O12.MainMore: ok (7 s)
+Solution: ok (18 s)

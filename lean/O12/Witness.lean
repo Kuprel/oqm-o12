@@ -7,8 +7,11 @@ public import O12.Defs
 
 The witness of the Omega Institute (trureturing pull request #17892), with `βb = 1` and energies
 `0, 1, 2, 64` in units of `log 16`, so that the Boltzmann weights are `1, 1/16, 1/256, r` with
-`r = 16⁻⁶⁴`. This file defines the rates and proves that they are positive, obey detailed balance,
-and violate both inequalities of Eq. (3) for each of the four triplets.
+`r = 16⁻⁶⁴`. The energies `E`, the rates `rate` and the numbers they are built from (`level`, `r`,
+`w`, `g`, `μ`, `a01`, `a02`, `a03`) are defined at the end of `O12/Defs.lean`, because a statement
+of version 2 of this package (`DefsMore.WitnessFigures`) mentions them. This file proves that the
+rates are positive, obey detailed balance, and violate both inequalities of Eq. (3) for each of the
+four triplets.
 -/
 
 open Matrix Finset
@@ -16,41 +19,6 @@ open Matrix Finset
 @[expose] public noncomputable section
 
 namespace O12.Witness
-
-/-- The energy levels in units of `log 16`. -/
-def level : Fin 4 → ℕ := ![0, 1, 2, 64]
-
-/-- The energies `0, log 16, 2 log 16, 64 log 16`. -/
-def E : Fin 4 → ℝ := fun i => level i * Real.log 16
-
-/-- The Boltzmann weight `r = 16⁻⁶⁴` of the highest level. -/
-def r : ℝ := (1 / 16) ^ 64
-
-/-- The Boltzmann weights `exp (-E i)` at the bath temperature. -/
-def w : Fin 4 → ℝ := ![1, 1 / 16, 1 / 256, r]
-
-/-- The vector `g = (0, 1, 2/3, 8/15)`. The slow mode will have the left eigenvector `g - μ`. -/
-def g : Fin 4 → ℝ := ![0, 1, 2 / 3, 8 / 15]
-
-/-- The mean of `g` in the thermal state at the bath temperature. -/
-def μ : ℝ := (∑ i, w i * g i) / ∑ i, w i
-
-/-- The rate from level `1` to level `0`. -/
-def a01 : ℝ := 47 / 48 - μ - 112 / 25 * r
-
-/-- The rate from level `2` to level `0`. -/
-def a02 : ℝ := 3 / 2 - 3 / 2 * μ - 128 / 25 * r
-
-/-- The rate from level `3` to level `0`. -/
-def a03 : ℝ := 31 / 20 - 15 / 8 * μ
-
-/-- The transition rates: `rate i j` is the rate from level `j` to level `i`. The entries above the
-diagonal are the downward rates; the upward ones follow from detailed balance. -/
-def rate : Fin 4 → Fin 4 → ℝ :=
-  ![![0, a01, a02, a03],
-    ![a01 / 16, 0, 1, 3 / 5],
-    ![a02 / 256, 1 / 16, 0, 1 / 10],
-    ![a03 * r, 48 / 5 * r, 128 / 5 * r, 0]]
 
 /-! ### The numbers `r`, `μ` and the three long rates -/
 

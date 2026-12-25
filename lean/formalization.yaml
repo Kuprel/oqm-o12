@@ -25,7 +25,19 @@ project:
     Mathlib's spectral theorem for the generator symmetrized by detailed balance, and a closed form
     of the slow overlap in x = 16^(-β) compared at three exact points. The witness uses an extreme
     energy scale (the top level has Boltzmann weight 16^-64 at the bath temperature) and the effect
-    is small.
+    is small. Version 2 adds twenty theorems about the same objects: the time evolution
+    p(t) = exp(tM) p(0) of the master equation (the unique solution, with the mode expansion of the
+    entry, and b2 is the coefficient of its slowest mode); for increasing energies, a bath at
+    βb > 0, detailed balance and a mode expansion, the equivalence of the |b2| criterion with the
+    effect defined through the distance of p(t) from equilibrium, for every norm and for the
+    relative entropy; that every local maximum of |b2| is strict, with b2 ≠ 0 and d b2/dβ = 0;
+    counterexamples and refutations of the conjecture with the effect defined through distances,
+    through a global maximum of |b2|, and through the stationary-point criterion of version 2 of the
+    paper; the conjecture as version 2 of the paper states it, for levels that are not nearly
+    degenerate, refuted under each reading for every gap threshold up to log 16 in units of 1/βb,
+    and with level gaps as large as wanted compared with the rates; and bounds on the figures of the
+    witness (|b2| rises by more than 0.07% and at most 0.08% above its value at β = 0, and every
+    maximizer lies at an initial temperature between 365 and 380 times the bath's).
   authors:
     - "Brett Kuprel"
   responsible_maintainers:
@@ -83,7 +95,11 @@ sources:
     location: >-
       version 2 (17 December 2026): Eqs. (1)-(3), the triplets in the subsection "Mpemba effect on
       N-level systems", and the conjecture in the subsection "Numerics for baths at any
-      temperature"; version 1 (4 March 2026) states the conjecture in the same words
+      temperature"; version 1 (4 March 2026) states the conjecture in the same words. For version 2
+      of this repository also the subsection "N-level system thermalization" (the master equation
+      for the populations, the slowest mode, the criterion d b2 / d β_in = 0, the assumption that
+      the levels are not nearly degenerate) and the Supporting Information on the numerics (the
+      minimal gap 0.1)
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
@@ -91,10 +107,12 @@ sources:
       expansion (Eq. (2)), the three-level conditions (Eq. (3)), the triplets with the original
       rates, and the conjecture that TripletConjecture transcribes and this repository refutes. The
       paper does not contain or discuss the counterexample, so it supplies the question and its
-      definitions rather than the recorded result; hence background. Version 2 adds the assumption
-      that no levels are nearly degenerate, which the witness meets (O12.Witness.gap), and states
-      the criterion as d b2 / d β_in = 0 at some β_in other than the bath's, which the package also
-      proves for the witness (O12.Witness.stationary).
+      definitions rather than the recorded result; hence background. Version 2 of the paper adds
+      the assumption that no levels are nearly degenerate and states the criterion as
+      d b2 / d β_in = 0 at some β_in other than the bath's. Version 2 of this repository states the
+      conjecture in that form (TripletConjectureV2, with every level gap at least δ in units of
+      1/βb) and refutes it for every δ ≤ log 16 (O12.tripletConjectureV2_false and its variants);
+      its statements of the master equation and of the slowest mode follow the paper's text.
   - title: "Nonequilibrium thermodynamics of the Markovian Mpemba effect and its inverse"
     authors:
       - "Zhiyue Lu"
@@ -108,6 +126,9 @@ sources:
       Relates the Markovian Mpemba effect to the dependence of the slowest-mode coefficient b2 on
       the initial temperature. MpembaEffect uses this criterion, as the OQM entry and the paper of
       Avitan, Factor and Gelbwaser-Klimovsky do; the paper supplies context, not the result.
+      relEntropy is their entropic distance from equilibrium. O12.criterionIffNorm and
+      O12.criterionIffRelEntropy prove that the criterion is equivalent to the effect defined
+      through the distance of p(t) from equilibrium, for every norm and for the relative entropy.
   - title: "O12: Triplet reduction for the Markovian Mpemba effect"
     id: "https://openquantumproblems.com/p/O12"
     type: "web discussion"
@@ -138,23 +159,39 @@ related_formalizations:
 
 status:
   scope: >-
-    The compared theorems are O12.tripletConjecture_false : ¬ O12.TripletConjecture and
-    O12.counterexample : O12.Counterexample. TripletConjecture quantifies over all N ≥ 3, strictly
-    increasing energies, bath inverse temperatures βb > 0 and strictly positive rates with detailed
-    balance, and concludes that if every triplet violates Eq. (3) then no mode expansion has |b2|
-    with a local maximum at some β > 0 with β ≠ βb. A mode expansion is a basis of eigenvectors of
-    the generator with eigenvalues ordered 0 = λ1 > λ2 > λ3 ≥ ... together with the coefficients
-    b_k(β) of every thermal state; a system with λ2 = λ3 has none and so counts as showing no
-    effect. The effect is the |b2| criterion of Lu and Raz; the time evolution p(t) is not
-    formalized. Counterexample states that some four-level system satisfies every hypothesis of the
-    conjecture and has a mode expansion, and that in every mode expansion |b2| has a local maximum
-    strictly between 0 and βb and there are two initial states hotter than the bath of which the
-    hotter has the strictly smaller |b2|. O12.counterexample proves it with the explicit system
-    O12.Witness.E, O12.Witness.rate and βb = 1, for which the package also proves a global maximum
-    of |b2| over β ≥ 0 strictly between 0 and βb (O12.Witness.global_max) and a point with b2 ≠ 0
-    and derivative zero (O12.Witness.stationary). Not formalized: whether counterexamples exist with
-    moderate parameters, and whether this one is physically realizable or robust. The paper's
-    zero-temperature theorem is not affected.
+    Comparator compares 22 theorems. Version 1: O12.tripletConjecture_false : ¬
+    O12.TripletConjecture and O12.counterexample : O12.Counterexample. TripletConjecture quantifies
+    over all N ≥ 3, strictly increasing energies, bath inverse temperatures βb > 0 and strictly
+    positive rates with detailed balance, and concludes that if every triplet violates Eq. (3) then
+    no mode expansion has |b2| with a local maximum at some β > 0 with β ≠ βb. A mode expansion is a
+    basis of eigenvectors of the generator with eigenvalues ordered 0 = λ1 > λ2 > λ3 ≥ ... together
+    with the coefficients b_k(β) of every thermal state; a system with λ2 = λ3 has none and so
+    counts as showing no effect. The effect is the |b2| criterion of Lu and Raz. Counterexample
+    states that some four-level system satisfies every hypothesis of the conjecture and has a mode
+    expansion, and that in every mode expansion |b2| has a local maximum strictly between 0 and βb
+    and there are two initial states hotter than the bath of which the hotter has the strictly
+    smaller |b2|. O12.counterexample proves it with the explicit system O12.Witness.E,
+    O12.Witness.rate and βb = 1. Version 2 (propositions in the namespace O12.DefsMore at the end of
+    O12/Defs.lean, theorems in O12.MainMore): masterEquation, flowModeExpansion and slowestMode (the
+    time evolution flow a t p0 = exp(t M) p0 is the unique solution of the master equation, has the
+    mode expansion of the entry, and e^(-λ2 t)(p(t) - Π(βb)) tends to b2 V2); criterionIffNorm and
+    criterionIffRelEntropy (the |b2| criterion is equivalent to MpembaEffectDist, the effect defined
+    through the distance of p(t) from equilibrium, for every norm and for the relative entropy);
+    counterexampleDist, tripletConjectureNorm_false and tripletConjectureRelEntropy_false (the
+    effect through distances); counterexampleGlobalMax, counterexampleStationary,
+    tripletConjectureGlobalMax_false and tripletConjectureStationary_false (a global maximum of |b2|
+    over β ≥ 0, and b2 ≠ 0 with derivative zero, the criterion of version 2 of the paper); noPlateau
+    and localMaxIffPair (every local maximum of |b2| is strict with b2 ≠ 0 and derivative zero, and
+    exists on a side of βb exactly when two states on that side are ordered the wrong way);
+    tripletConjectureV2_false, tripletConjectureV2GlobalMax_false, tripletConjectureV2Norm_false and
+    tripletConjectureV2RelEntropy_false (the conjecture of version 2 of the paper, with every level
+    gap at least δ in units of 1/βb, is false for every δ ≤ log 16 under each reading);
+    counterexampleRateGap (for every δ a counterexample whose level gaps exceed δ times every rate);
+    witnessFigures (for the witness, |b2| rises by more than 0.07% and at most 0.08% above its value
+    at β = 0, and every maximizer lies at an initial temperature between 365 and 380 times the
+    bath's). Whether counterexamples exist with moderate parameters, and whether this one is
+    physically realizable or robust, is outside the scope. The paper's zero-temperature theorem is
+    not affected.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -162,13 +199,14 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   gaps: >-
-    The time evolution is not formalized: the effect is defined by the |b2| criterion of the entry.
-    The size of the effect (|b2| rises about 0.07% above its infinite-temperature value) and the
-    position of its maximum (an initial temperature about 370 times the bath's) are numerical
-    observations, not theorems. No human expert has reviewed the statement or the proof.
-    sorry_count and sorry_in_definitions count the proof modules (O12/ and Solution.lean);
-    Challenge.lean contains exactly two sorry, the placeholders of the two compared theorems, which
-    Comparator matches against the proofs.
+    The equivalence of the |b2| criterion with the effect defined through distances is proved for
+    every norm and for the relative entropy; the paper names a wider class of distances (those that
+    contract with time, increase with the initial temperature and are continuous and convex), whose
+    other members are not covered. The conjecture of version 2 of the paper is refuted for gap
+    thresholds up to log 16 in units of 1/βb, not above. No human expert has reviewed the statements
+    or the proofs. sorry_count and sorry_in_definitions count the proof modules (O12/ and
+    Solution.lean); Challenge.lean contains exactly 22 sorry, the placeholders of the 22 compared
+    theorems, which Comparator matches against the proofs.
 
 automation:
   methods:
@@ -205,30 +243,64 @@ automation:
         definitions or theorem statements after their review (the later port to Lean 4.37.1
         changed only module headers, added the two set_option lines and edited docstrings, and a
         final revision reworded two docstrings, as the README records).
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Version 2, on 25 December 2026, under the direction of Brett Kuprel. One agent stated the
+        further results (the propositions in the namespace O12.DefsMore: the time evolution, the
+        effect defined through distances, the stronger readings of the criterion, the absence of
+        plateaus, the conjecture of version 2 of the paper with its non-degeneracy assumption, and
+        the figures of the witness) and proved them in new modules (O12/MoreFlow.lean,
+        MorePlateau.lean, MoreDistance.lean, MoreWitness.lean, MoreScale.lean, MoreBounds.lean,
+        MoreNumerics.lean and MainMore.lean), without changing any definition or statement of
+        version 1. A separate agent then reviewed the new statements against version 2 of the
+        paper, the catalogue entry, and the issue and pull request of The Omega Institute, with
+        compiled sanity checks, in two rounds; after the first, the proving agent strengthened four
+        statements and added four theorems, and the second round found every statement faithful. A
+        packaging agent moved the new definitions, and the definitions of the witness's energies and
+        rates, unchanged, to the end of O12/Defs.lean, in the order of Challenge.lean, so that both
+        files give the auxiliary proofs inside them the same names; compared the fully elaborated
+        definitions in both environments; added the theorems to Challenge.lean, Solution.lean and
+        comparator.json; corrected the docstrings and the README where the new results had made
+        them false; extended lean/build.sh; ran a clean-room build with a leanchecker replay of
+        every module (output/); and updated this metadata. The agents compiled only through wrapper
+        scripts around the Lean binary.
+      prompting_notes: >-
+        The agents were given version 2 of the paper, the catalogue entry, and the issue and pull
+        request of The Omega Institute as data, the fixed statement files of version 1, and rules
+        that forbid sorry, added axioms, native_decide and any change to a fixed statement.
   spend_usd: "not tracked"
   notes: >-
     AI assistance was material: Claude wrote all the Lean code and all the documents. Brett Kuprel
     directed the work and is the human author and maintainer. No human expert has reviewed the
-    statement, the proofs or the documents. The counterexample is credited to The Omega Institute
+    statements, the proofs or the documents. The counterexample is credited to The Omega Institute
     and the conjecture to Avitan, Factor and Gelbwaser-Klimovsky.
 
 fidelity:
   divergences: >-
-    (1) The effect is the |b2| criterion, read as a non-strict local maximum (IsLocalMax) at some
-    β > 0 with β ≠ βb, in some mode expansion; the entry says "has a maximum". For the witness the
-    package also proves a global maximum over all β ≥ 0 (O12.Witness.global_max) and a point where
-    b2 is nonzero with derivative zero (O12.Witness.stationary), the form of the criterion in
-    version 2 of the paper; these two theorems are not compared by Comparator. Counterexample also
-    contains a strict form: a hotter initial state with strictly smaller |b2|. (2) Only β > 0
-    counts, the rates must be strictly positive, and a system with λ2 = λ3 has no mode expansion;
-    each of these narrows the conjecture, so refuting it is stronger. (3) Version 2 of the paper
-    assumes that no levels are nearly degenerate. TripletConjecture has no such hypothesis, but all
-    level gaps of the witness are at least log 16, about 2.77 in units of 1/βb (O12.Witness.gap;
-    this theorem is not compared by Comparator), far above the minimal gap 0.1 of the paper's
-    random sampling.
-    (4) The witness uses an extreme energy scale and the effect is small; nothing is claimed about
-    moderate parameters, physical realizability or robustness, which the supplement of version 2
-    of the paper lists among the questions to ask of any counterexample.
+    (1) In TripletConjecture the effect is the |b2| criterion, read as a non-strict local maximum
+    (IsLocalMax) at some β > 0 with β ≠ βb, in some mode expansion; the entry says "has a maximum".
+    Version 2 proves that every local maximum of |b2| is strict, with b2 ≠ 0 and derivative zero
+    (O12.noPlateau), and refutes the conjecture also under a global maximum over all β ≥ 0 and under
+    the stationary-point criterion of version 2 of the paper (O12.tripletConjectureGlobalMax_false,
+    O12.tripletConjectureStationary_false), and with the effect defined through the distance of p(t)
+    from equilibrium in a norm or in relative entropy (O12.tripletConjectureNorm_false,
+    O12.tripletConjectureRelEntropy_false). For norms and the relative entropy the criterion and the
+    distance definitions are equivalent (O12.criterionIffNorm, O12.criterionIffRelEntropy); the
+    paper names a wider class of distances. Counterexample also contains a strict form: a hotter
+    initial state with strictly smaller |b2|. (2) Only β > 0 counts, the rates must be strictly
+    positive, and under the |b2| readings a system with λ2 = λ3 has no mode expansion; each of these
+    narrows the conjecture, so refuting it is stronger. The distance readings do not involve a mode
+    expansion. (3) Version 2 of the paper assumes that no levels are nearly degenerate, without
+    quantifying it. TripletConjecture has no such hypothesis; TripletConjectureV2 δ and its variants
+    assume every level gap at least δ in units of 1/βb and are refuted for every δ ≤ log 16, about
+    2.77, far above the minimal gap 0.1 of the paper's random sampling; CounterexampleRateGap reads
+    the assumption relative to the rates. (4) The witness uses an extreme energy scale and the
+    effect is small (O12.witnessFigures bounds it); moderate parameters, physical realizability and
+    robustness, which the supplement of version 2 of the paper lists among the questions to ask of
+    any counterexample, are outside the scope.
 
 review:
   status: "agent-reviewed"
@@ -237,23 +309,29 @@ review:
     - "Claude Code audit agent (claude-opus-5-6), Lean 4.33.0 version"
     - "Claude Code port-verification agent (claude-opus-5-5), Lean 4.37.1 port"
     - "two Claude Code agents rehearsing Palomar's editorial review, documents and statement"
+    - "Claude Code statement-review agent (claude-opus-5-5), version 2 statements, two rounds"
   notes: >-
-    Checks by AI agents only (Claude Code agents other than the proving agent). Before the proofs,
-    a review agent (claude-opus-5-6) compared the statement with the paper (index order, signs and
-    the constants C_ij) and tested the transcription of Eq. (3) on about 470,000 random three-level
+    Checks by AI agents only (Claude Code agents other than the proving agent). Before the proofs, a
+    review agent (claude-opus-5-6) compared the statement with the paper (index order, signs and the
+    constants C_ij) and tested the transcription of Eq. (3) on about 470,000 random three-level
     systems against the geometric criterion of the paper's supplement. After the proofs, an audit
     agent (claude-opus-5-6) rebuilt the Lean 4.33.0 package from a clean copy with warnings as
     errors, checked the axioms, replayed every module with leanchecker, and reviewed fidelity,
     including an exact rational recomputation of the witness from the entry's text. After the port
-    to Lean 4.37.1, the strict build and the axiom check were repeated (output/build.txt,
-    output/axioms.txt), and a verification agent (claude-opus-5-5) rebuilt the ported package from
-    a fresh copy with warnings as errors, checked the axioms, replayed every module with
-    leanchecker 4.37.1 (output/clean-check.txt), and compared the port with the Lean 4.33.0
-    version and the documents with their sources. Two further agents then rehearsed Palomar's
-    editorial review; after their reports the documents were revised and two docstrings reworded,
-    and the strict build, the axiom check and a clean-room build with leanchecker replay were run
-    again on the final sources (output/build.txt, output/axioms.txt, output/replay.txt). No human
-    review is claimed.
+    to Lean 4.37.1, the strict build and the axiom check were repeated, and a verification agent
+    (claude-opus-5-5) rebuilt the ported package from a fresh copy with warnings as errors, checked
+    the axioms, replayed every module with leanchecker 4.37.1 (output/clean-check.txt), and compared
+    the port with the Lean 4.33.0 version and the documents with their sources. Two further agents
+    then rehearsed Palomar's editorial review; after their reports the documents were revised and
+    two docstrings reworded, and the strict build, the axiom check and a clean-room build with
+    leanchecker replay were run again on the final sources of version 1. For version 2, a review
+    agent (claude-opus-5-5) compared the new statements with version 2 of the paper, the catalogue
+    entry and the sources of the counterexample, with compiled sanity checks (implications between
+    the readings, monotonicity in δ, the index of the second mode, axioms), in two rounds, and found
+    them faithful. The packaging agent compared the fully elaborated definitions of Challenge.lean
+    and O12/Defs.lean (identical, auxiliary names included) and ran a clean-room build with a
+    leanchecker replay of every module (output/build.txt, output/axioms.txt, output/replay.txt). No
+    human has reviewed the package.
 
 alignment:
   namespace: "O12"
@@ -273,6 +351,181 @@ alignment:
       module: "O12.Main"
       status: "proved"
       note: "Proved with the energies O12.Witness.E, the rates O12.Witness.rate and βb = 1."
+    - source: >-
+        arXiv:2603.04567v2, Results, "N-level system thermalization": the populations evolve by the
+        secular Markovian master equation ṗ(t) = M p(t)
+      lean: "O12.masterEquation"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        flow a t p0 = exp(t M) p0 solves the equation for t ≥ 0 (one-sided at 0), starts at p0, and
+        is the only solution on t ≥ 0 with that initial value; for every N and every rate array.
+    - source: >-
+        OQM entry O12: p(t) - π(βb) = Σ_{k≥2} b_k(β_in) e^(λ_k t) v_k
+      lean: "O12.flowModeExpansion"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        With detailed balance, which makes Π(βb) stationary, in every mode expansion and at every
+        time t.
+    - source: >-
+        arXiv:2603.04567v2, Results, "N-level system thermalization": "b2 is the overlap of the
+        initial state with the slowest mode. This mode determines the asymptotic dynamics"
+      lean: "O12.slowestMode"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        With detailed balance, in every mode expansion, e^(-λ2 t)(p(t) - Π(βb)) tends to b2(β) V2 as
+        t tends to infinity.
+    - source: >-
+        arXiv:2603.04567v2, Results, "N-level system thermalization", after Lu and Raz: the |b2|
+        criterion "holds for any distance definition that always contracts with time, increases with
+        initial temperature, and is continuous and convex"
+      lean: "O12.criterionIffNorm"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        For increasing energies, βb > 0, detailed balance and a mode expansion, MpembaEffect holds
+        if and only if MpembaEffectDist holds for the distance of a norm, whichever norm.
+        MpembaEffectDist renders the abstract: two thermal states on the same side of the bath, of
+        which the one farther in temperature is, from some time on, strictly closer to equilibrium.
+    - source: >-
+        As above, for the relative entropy, the entropic distance of Lu and Raz
+      lean: "O12.criterionIffRelEntropy"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        Same hypotheses; MpembaEffect holds if and only if MpembaEffectDist holds for the relative
+        entropy with respect to Π(βb).
+    - source: >-
+        The counterexample of The Omega Institute, with the effect as in the abstract of
+        arXiv:2603.04567: "a system farther away in temperature from equilibrium thermalizes before
+        one that is initially closer"
+      lean: "O12.counterexampleDist"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        Four levels with every hypothesis of the conjecture, every gap at least log 16 / βb and a
+        mode expansion; two states 0 < βh < βc < βb, the hotter starting farther in the L1 distance
+        and from some time on strictly closer in the L1 distance, in every norm and in relative
+        entropy.
+    - source: >-
+        The conjecture of arXiv:2603.04567, with the effect defined through the distance of p(t)
+        from equilibrium in a norm
+      lean: "O12.tripletConjectureNorm_false"
+      module: "O12.MainMore"
+      status: "proved (the conjecture is false)"
+      note: >-
+        Refutes the weakest norm form (the system shows no effect in at least one norm) with a
+        system that shows the effect in every norm.
+    - source: >-
+        The conjecture of arXiv:2603.04567, with the effect defined through the relative entropy of
+        p(t)
+      lean: "O12.tripletConjectureRelEntropy_false"
+      module: "O12.MainMore"
+      status: "proved (the conjecture is false)"
+    - source: >-
+        The counterexample, with "has a maximum" (OQM entry O12) read as a global maximum of |b2|
+        over all β ≥ 0
+      lean: "O12.counterexampleGlobalMax"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        Every gap at least log 16 / βb; in every mode expansion the maximum is attained strictly
+        between 0 and βb.
+    - source: >-
+        arXiv:2603.04567v2, Results, "N-level system thermalization": the criterion "db2/dβ_in = 0
+        for β_in ≠ β_b", with b2 ≠ 0, which the paper adopts
+      lean: "O12.counterexampleStationary"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        Every gap at least log 16 / βb; in every mode expansion b2 ≠ 0 and its derivative vanishes
+        at a point strictly between 0 and βb where |b2| attains its maximum over β ≥ 0.
+    - source: >-
+        The conjecture of arXiv:2603.04567 with the global-maximum reading of the effect
+      lean: "O12.tripletConjectureGlobalMax_false"
+      module: "O12.MainMore"
+      status: "proved (the conjecture is false)"
+    - source: >-
+        The conjecture of arXiv:2603.04567 with the stationary-point criterion of its version 2
+      lean: "O12.tripletConjectureStationary_false"
+      module: "O12.MainMore"
+      status: "proved (the conjecture is false)"
+    - source: >-
+        The criterion of OQM entry O12 ("|b2| has a maximum"): a plateau is not a maximum
+      lean: "O12.noPlateau"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        For distinct energies and any mode expansion, |b2| is constant on no open interval, and
+        every local maximum of |b2| is at some β ≠ βb, is strict, and has b2 ≠ 0 and derivative
+        zero.
+    - source: >-
+        arXiv:2603.04567, introduction: the effect "requires this overlap to have a non-monotonic
+        dependence on the initial state temperature"
+      lean: "O12.localMaxIffPair"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        On each side of βb, |b2| has a local maximum exactly when two initial states on that side
+        have strictly the smaller |b2| at the one farther from βb.
+    - source: >-
+        arXiv:2603.04567v2, Results, "N-level system thermalization": the conjecture for systems
+        whose levels are "also not nearly degenerate", with the criterion db2/dβ_in = 0
+      lean: "O12.tripletConjectureV2_false"
+      module: "O12.MainMore"
+      status: "proved (the conjecture is false)"
+      note: >-
+        For every δ ≤ log 16, the conjecture with every level gap at least δ in units of 1/βb is
+        false. The paper does not quantify near degeneracy; its numerics use a minimal gap of 0.1.
+    - source: >-
+        The conjecture of version 2 of arXiv:2603.04567, with its gap assumption, under the global-
+        maximum reading
+      lean: "O12.tripletConjectureV2GlobalMax_false"
+      module: "O12.MainMore"
+      status: "proved (the conjecture is false)"
+      note: >-
+        For every δ ≤ log 16.
+    - source: >-
+        The conjecture of version 2 of arXiv:2603.04567, with its gap assumption, with the effect
+        defined through norms
+      lean: "O12.tripletConjectureV2Norm_false"
+      module: "O12.MainMore"
+      status: "proved (the conjecture is false)"
+      note: >-
+        For every δ ≤ log 16; refutes the weakest norm form.
+    - source: >-
+        The conjecture of version 2 of arXiv:2603.04567, with its gap assumption, with the effect
+        defined through the relative entropy
+      lean: "O12.tripletConjectureV2RelEntropy_false"
+      module: "O12.MainMore"
+      status: "proved (the conjecture is false)"
+      note: >-
+        For every δ ≤ log 16.
+    - source: >-
+        arXiv:2603.04567v2, Results, "N-level system thermalization": "thermalization of systems
+        that are neither degenerate nor nearly degenerate is described by a secular Markovian Master
+        equation"; non-degeneracy read relative to the rates
+      lean: "O12.counterexampleRateGap"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        For every δ, a counterexample whose level gaps all exceed δ times every rate (ħ = 1), with
+        every gap at least log 16 / βb, the stationary point at a global maximum of |b2| strictly
+        between 0 and βb in every mode expansion, and the effect in every norm and in relative
+        entropy: the witness with all rates multiplied by one small constant.
+    - source: >-
+        The figures of the witness quoted in the README (caveat 5): |b2| rises about 0.07% above its
+        infinite-temperature value, and the maximum sits at an initial temperature about 370 times
+        the bath's
+      lean: "O12.witnessFigures"
+      module: "O12.MainMore"
+      status: "proved"
+      note: >-
+        For O12.Witness.E, O12.Witness.rate and βb = 1: a mode expansion exists; in every mode
+        expansion |b2(β)| ≤ 1.0008 |b2(0)| for β ≥ 0, |b2(β)| > 1.0007 |b2(0)| for some β > 0, a
+        maximizer over β ≥ 0 exists, and every maximizer has 365 < T_in / T_b < 380.
 
 acknowledgements: >-
   Ido Avitan, Roee Factor and David Gelbwaser-Klimovsky for the conjecture; The Omega Institute for

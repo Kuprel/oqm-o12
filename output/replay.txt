@@ -1,43 +1,100 @@
-# Clean-room check of this repository's Lean sources with Lean 4.37.1 against Mathlib v4.37.1
-# (commit 58f6e1ab), 24 December 2026, run after the last change to the .lean files (two docstrings
-# reworded; see the README, "How this was made"). It used the same clean-room script as
-# clean-check.txt, not lean/build.sh. The script copied the .lean files of lean/ to a new directory
-# and then
+# Clean-room check of this repository's Lean sources (version 2) with Lean 4.37.1 against Mathlib
+# v4.37.1 (commit 58f6e1ab), 25 December 2026, run after the last change to the .lean files. It
+# used the campaign's clean-room script, not lean/build.sh. The script copied the .lean files of
+# lean/ to a new directory and then
 #   1. searched them for forbidden words (sorry, admit, native_decide, axiom, opaque,
 #      implemented_by, extern, unsafe, macro, elab and others), ignoring the lines of
 #      Challenge.lean that contain `sorry`: nothing was found;
 #   2. compiled every module, after the modules it imports, by plain
 #      `lean -j1 -DautoImplicit=false -DwarningAsError=true`; Challenge.lean was compiled without
-#      -DwarningAsError and had to print no warning other than its two `sorry`s;
-#   3. printed the axioms of the two compared theorems from a file that imports Solution;
+#      -DwarningAsError and had to print no warning other than its 22 `sorry`s;
+#   3. printed the axioms of the 22 compared theorems from a file that imports Solution;
 #   4. replayed every module in Lean's kernel with leanchecker 4.37.1.
 # The script's report follows (without its line naming the build directory), then every message
 # that Lean and leanchecker printed. Times are wall-clock seconds, including waits for a free slot
 # on a shared machine. The checked sources are byte-identical to the .lean files of this version.
 == forbidden constructs (Challenge.lean is expected to contain sorry)
-== strict build of 8 modules, 1063 lines
-ok   O12/Defs (5 s)
-ok   Challenge (6 s)
-ok   O12/Modes (6 s)
-ok   O12/Witness (14 s)
-ok   O12/Spectrum (23 s)
-ok   O12/Overlap (8 s)
-ok   O12/Main (5 s)
-ok   Solution (5 s)
+== strict build of 17 modules, 3467 lines
+ok   O12/Defs (25 s)
+ok   O12/DefsMore (6 s)
+ok   Challenge (36 s)
+ok   O12/MoreFlow (11 s)
+ok   O12/Witness (16 s)
+ok   O12/Modes (30 s)
+ok   O12/Spectrum (49 s)
+ok   O12/Overlap (12 s)
+ok   O12/Main (9 s)
+ok   O12/MorePlateau (73 s)
+ok   O12/MoreBounds (15 s)
+ok   O12/MoreDistance (20 s)
+ok   O12/MoreNumerics (35 s)
+ok   O12/MoreWitness (64 s)
+ok   O12/MoreScale (65 s)
+ok   O12/MainMore (7 s)
+ok   Solution (18 s)
 == axioms (through Solution)
 'O12.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
 'O12.tripletConjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.masterEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.flowModeExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.slowestMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.criterionIffNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.criterionIffRelEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.counterexampleDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureNorm_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureRelEntropy_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.counterexampleGlobalMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.counterexampleStationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureGlobalMax_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureStationary_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.noPlateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.localMaxIffPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureV2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureV2GlobalMax_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureV2Norm_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.tripletConjectureV2RelEntropy_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.counterexampleRateGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O12.witnessFigures' depends on axioms: [propext, Classical.choice, Quot.sound]
 == kernel replay (leanchecker 4.37.1)
-replayed O12.Defs (11 s)
-replayed O12.Modes (12 s)
-replayed O12.Main (13 s)
-replayed O12.Overlap (11 s)
-replayed O12.Spectrum (12 s)
-replayed O12.Witness (12 s)
-replayed Challenge (12 s)
-replayed Solution (11 s)
+replayed O12.Defs (23 s)
+replayed O12.DefsMore (34 s)
+replayed O12.MainMore (15 s)
+replayed O12.Modes (14 s)
+replayed O12.MoreBounds (13 s)
+replayed O12.MoreDistance (15 s)
+replayed O12.MoreFlow (17 s)
+replayed O12.MoreNumerics (14 s)
+replayed O12.MorePlateau (17 s)
+replayed O12.MoreScale (12 s)
+replayed O12.MoreWitness (14 s)
+replayed O12.Overlap (12 s)
+replayed O12.Spectrum (15 s)
+replayed Challenge (13 s)
+replayed O12.Main (136 s)
+replayed Solution (14 s)
+replayed O12.Witness (153 s)
 PASS
-== messages printed by Lean and leanchecker (the logs of the other seven modules and of all eight
+== messages printed by Lean and leanchecker (the logs of the other 16 modules and of all 17
 == replays are empty)
-Challenge.lean:110:8: warning: declaration uses `sorry`
-Challenge.lean:116:8: warning: declaration uses `sorry`
+Challenge.lean:506:8: warning: declaration uses `sorry`
+Challenge.lean:512:8: warning: declaration uses `sorry`
+Challenge.lean:521:8: warning: declaration uses `sorry`
+Challenge.lean:525:8: warning: declaration uses `sorry`
+Challenge.lean:529:8: warning: declaration uses `sorry`
+Challenge.lean:533:8: warning: declaration uses `sorry`
+Challenge.lean:537:8: warning: declaration uses `sorry`
+Challenge.lean:541:8: warning: declaration uses `sorry`
+Challenge.lean:545:8: warning: declaration uses `sorry`
+Challenge.lean:549:8: warning: declaration uses `sorry`
+Challenge.lean:553:8: warning: declaration uses `sorry`
+Challenge.lean:557:8: warning: declaration uses `sorry`
+Challenge.lean:561:8: warning: declaration uses `sorry`
+Challenge.lean:565:8: warning: declaration uses `sorry`
+Challenge.lean:570:8: warning: declaration uses `sorry`
+Challenge.lean:575:8: warning: declaration uses `sorry`
+Challenge.lean:579:8: warning: declaration uses `sorry`
+Challenge.lean:584:8: warning: declaration uses `sorry`
+Challenge.lean:589:8: warning: declaration uses `sorry`
+Challenge.lean:594:8: warning: declaration uses `sorry`
+Challenge.lean:598:8: warning: declaration uses `sorry`
+Challenge.lean:603:8: warning: declaration uses `sorry`

@@ -1,6 +1,29 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["O12.counterexample", "O12.tripletConjecture_false"],
+  "theorem_names": [
+    "O12.counterexample",
+    "O12.tripletConjecture_false",
+    "O12.masterEquation",
+    "O12.flowModeExpansion",
+    "O12.slowestMode",
+    "O12.criterionIffNorm",
+    "O12.criterionIffRelEntropy",
+    "O12.counterexampleDist",
+    "O12.tripletConjectureNorm_false",
+    "O12.tripletConjectureRelEntropy_false",
+    "O12.counterexampleGlobalMax",
+    "O12.counterexampleStationary",
+    "O12.tripletConjectureGlobalMax_false",
+    "O12.tripletConjectureStationary_false",
+    "O12.noPlateau",
+    "O12.localMaxIffPair",
+    "O12.tripletConjectureV2_false",
+    "O12.tripletConjectureV2GlobalMax_false",
+    "O12.tripletConjectureV2Norm_false",
+    "O12.tripletConjectureV2RelEntropy_false",
+    "O12.counterexampleRateGap",
+    "O12.witnessFigures"
+  ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

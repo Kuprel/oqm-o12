@@ -17,7 +17,8 @@ The Omega Institute (trureturing pull request #17892):
   `a 0 1 = 47/48 - μ - 112/25 r`, `a 0 2 = 3/2 - 3/2 μ - 128/25 r`, `a 0 3 = 31/20 - 15/8 μ`,
   `a 1 2 = 1`, `a 1 3 = 3/5`, `a 2 3 = 1/10`; the upward rates follow from detailed balance.
 
-In Lean the energies are `Witness.E` and the rates `Witness.rate`. The proof has these parts.
+In Lean the energies are `Witness.E` and the rates `Witness.rate`, defined at the end of
+`O12/Defs.lean`. The proof has these parts.
 
 * `O12.Witness`: the rates are positive, obey detailed balance, and violate both inequalities of
   Eq. (3) for all four triplets.
@@ -26,11 +27,13 @@ In Lean the energies are `Witness.E` and the rates `Witness.rate`. The proof has
 * `O12.Overlap`: the overlap of the thermal state with the slowest mode is a rational function of
   `x = 16 ^ (-β)`, larger at `x = 127/128` than at the hotter `x = 1023/1024` and at `x = 1`.
 
-Beyond the statement in `O12.Defs`, `Witness.global_max` shows that `|b₂|` has a global maximum over
-all initial `β ≥ 0` strictly between `0` and `βb`, and `Witness.stationary` that `b₂` has derivative
+Beyond `Counterexample`, `Witness.global_max` shows that `|b₂|` has a global maximum over all
+initial `β ≥ 0` strictly between `0` and `βb`, and `Witness.stationary` that `b₂` has derivative
 zero at some such point, which is the form of the criterion in version 2 of the paper. That version
 also assumes that the levels are not nearly degenerate; by `Witness.gap` all gaps of the witness are
-at least `log 16 / βb`.
+at least `log 16 / βb`. The statements of version 2 of this package that use these facts
+(`counterexampleGlobalMax`, `counterexampleStationary`, `tripletConjectureV2_false` and others) are
+proved in `O12/MainMore.lean`.
 
 Credits: the conjecture is due to Avitan, Factor and Gelbwaser-Klimovsky (arXiv:2603.04567), and
 the counterexample, with the energies and rates above, to The Omega Institute (trureturing pull
