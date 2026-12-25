@@ -120,15 +120,16 @@ sources:
     id: "arXiv:1609.05271"
     type: "paper"
     location: "Proceedings of the National Academy of Sciences 114, 5083 (2017)"
-    relationship: "background"
+    relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
       Relates the Markovian Mpemba effect to the dependence of the slowest-mode coefficient b2 on
       the initial temperature. MpembaEffect uses this criterion, as the OQM entry and the paper of
-      Avitan, Factor and Gelbwaser-Klimovsky do; the paper supplies context, not the result.
-      relEntropy is their entropic distance from equilibrium. O12.criterionIffNorm and
-      O12.criterionIffRelEntropy prove that the criterion is equivalent to the effect defined
-      through the distance of p(t) from equilibrium, for every norm and for the relative entropy.
+      Avitan, Factor and Gelbwaser-Klimovsky do. relEntropy is their entropic distance from
+      equilibrium. O12.criterionIffNorm and O12.criterionIffRelEntropy prove that the criterion is
+      equivalent to the effect defined through the distance of p(t) from equilibrium, for every
+      norm and for the relative entropy; recorded as independently-proves, because these proofs
+      do not follow the paper's argument.
   - title: "O12: Triplet reduction for the Markovian Mpemba effect"
     id: "https://openquantumproblems.com/p/O12"
     type: "web discussion"
