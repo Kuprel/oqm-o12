@@ -12,7 +12,10 @@
 #   4. replayed every module in Lean's kernel with leanchecker 4.37.1.
 # The script's report follows (without its line naming the build directory), then every message
 # that Lean and leanchecker printed. Times are wall-clock seconds, including waits for a free slot
-# on a shared machine. The checked sources are byte-identical to the .lean files of this version.
+# on a shared machine. The checked sources differ from the .lean files of this version only in two
+# docstrings reworded afterwards: that of MpembaEffect (in Challenge.lean and O12/Defs.lean, which
+# stay identical) and one sentence of the module docstring of Challenge.lean; this shifts the line
+# numbers of the warnings below by two. replay.txt repeats the check on this version.
 == forbidden constructs (Challenge.lean is expected to contain sorry)
 == strict build of 8 modules, 1060 lines
 ok   Challenge (5 s)

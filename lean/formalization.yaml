@@ -9,8 +9,12 @@ project:
     conditions (their Eq. (3)). The effect is taken in the sense of Lu and Raz: the coefficient b2
     of the thermal initial state on the slowest relaxation mode has, in absolute value and as a
     function of the initial inverse temperature, a maximum away from the bath's. The conjecture is
-    entry O12 of the Open Quantum Problems catalogue. The Lean development proves it false with the
-    four-level counterexample claimed by The Omega Institute in a GitHub pull request (2026):
+    entry O12 of the Open Quantum Problems catalogue. The paper offers it as a test that excludes
+    the effect from three-level conditions alone, and uses it to rule out the effect for Ohmic and
+    sub-Ohmic bosonic baths; the counterexample shows that the test is not valid in general, though
+    it does not show that those baths exhibit the effect. The Lean development proves the
+    conjecture false with the four-level counterexample claimed by The Omega Institute in a GitHub
+    pull request (2026):
     energies (0, 1, 2, 64) log 16, bath inverse temperature 1 and explicit rates. All four triplets
     violate Eq. (3). The generator has the simple slowest nonzero eigenvalue -1, with left
     eigenvector g - μ for g = (0, 1, 2/3, 8/15), and its other two eigenvalues lie below -2. A mode
@@ -52,23 +56,23 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      The claimed counterexample that this repository formalizes, hence formalizes. The energies
-      (0, 1, 2, 64) log 16, the bath inverse temperature 1, the vector g, the rates, the bounds
-      3/50 < μ < 1/16, the two inverse temperatures with 16^(-β) = 1023/1024 and 127/128, and the
-      plan of the spectral certificate (the left eigenvectors 1 and g - μ, and the rest of the
-      spectrum on the plane where both vanish) are theirs. The pull request credits the candidate
-      and the counterexample family (top level at n log 16 for n ≥ 42) to an automated search step
-      of the institute's pipeline (a ChatGPT Pro task, according to issue #17871), and the module
-      design and the spectral certificate to its orchestrating agent (Claude Code), which also made
-      the exact checks of the witness; the issue fixes n = 64 for the Lean witness. It is a pull
-      request, not a paper or preprint, and it is not peer reviewed. The Lean proof follows their
-      witness and plan but not all the steps outlined in the pull request: the eigenvalues on that
-      plane are bounded by a quadratic-form estimate instead of the trace and determinant of the
-      2x2 block, the existence of a mode expansion comes from the spectral theorem, and the effect
-      is stated as in the OQM entry (a local maximum of |b2| in every mode expansion), together
-      with a form close to the hot-side case of the pull request's own (there are two initial
-      states hotter than the bath of which the hotter has the strictly smaller |b2|). The pull
-      request's own Lean file was not used.
+      The claimed counterexample that this repository formalizes; hence the relationship formalizes.
+      The energies (0, 1, 2, 64) log 16, the bath inverse temperature 1, the vector g, the rates,
+      the bounds 3/50 < μ < 1/16, the two inverse temperatures with 16^(-β) = 1023/1024 and 127/128,
+      and the plan of the spectral certificate (the left eigenvectors 1 and g - μ, and the rest of
+      the spectrum on the plane where both vanish) are theirs. The pull request credits the
+      candidate and the counterexample family (top level at n log 16 for n ≥ 42, as issue #17871
+      states the family) to an automated search step of the institute's pipeline (a ChatGPT Pro
+      task, according to issue #17871), and the module design and the spectral certificate to its
+      orchestrating agent (Claude Code), which also made the exact checks of the witness; the issue
+      fixes n = 64 for the Lean witness. It is a pull request, not a paper or preprint, and it is
+      not peer reviewed. The Lean proof follows their witness and plan but not all the steps
+      outlined in the pull request: the eigenvalues on that plane are bounded by a quadratic-form
+      estimate instead of the trace and determinant of the 2x2 block, the existence of a mode
+      expansion comes from the spectral theorem, and the effect is stated as in the OQM entry (a
+      local maximum of |b2| in every mode expansion), together with a form close to the hot-side
+      case of the pull request's own (there are two initial states hotter than the bath of which the
+      hotter has the strictly smaller |b2|). The pull request's own Lean file was not used.
   - title: "Necessary conditions for the Markovian Mpemba effect"
     authors:
       - "Ido Avitan"
@@ -128,8 +132,9 @@ related_formalizations:
       the bath temperature, of which the one farther from it has the smaller overlap with a simple
       slow left eigenvector: on the hot side the hotter one, on the cold side the colder one. Here
       the effect is a local maximum of |b2| in a mode expansion, as in the OQM entry, and a form
-      close to the hot-side case of that pair form is part of Counterexample. The two developments
-      were not compared.
+      close to the hot-side case of that pair form is part of Counterexample. The two Lean files
+      were not compared; this description rests on the pull request's own summary of its
+      statement.
 
 status:
   scope: >-
@@ -161,6 +166,9 @@ status:
     The size of the effect (|b2| rises about 0.07% above its infinite-temperature value) and the
     position of its maximum (an initial temperature about 370 times the bath's) are numerical
     observations, not theorems. No human expert has reviewed the statement or the proof.
+    sorry_count and sorry_in_definitions count the proof modules (O12/ and Solution.lean);
+    Challenge.lean contains exactly two sorry, the placeholders of the two compared theorems, which
+    Comparator matches against the proofs.
 
 automation:
   methods:
@@ -186,7 +194,7 @@ automation:
         rational arithmetic was used for numerical checks.
       cost:
         wall_time: >-
-          about 3 hours of elapsed time on 24 December 2026, from the statement to these documents
+          about 4 hours of elapsed time on 24 December 2026, from the statement to these documents
         spend_usd: "not tracked"
         hardware: "a local Linux workstation for Lean; the models ran on Anthropic's service"
       prompting_notes: >-
@@ -194,7 +202,9 @@ automation:
         issue and the pull request of The Omega Institute, and fixed rules: no sorry, admit,
         axiom or native_decide, no dependence on axioms other than propext, Classical.choice and
         Quot.sound, no notation or instances that change a statement, and no change to the
-        statement file after its review.
+        definitions or theorem statements after their review (the later port to Lean 4.37.1
+        changed only module headers, added the two set_option lines and edited docstrings, and a
+        final revision reworded two docstrings, as the README records).
   spend_usd: "not tracked"
   notes: >-
     AI assistance was material: Claude wrote all the Lean code and all the documents. Brett Kuprel
@@ -213,14 +223,20 @@ fidelity:
     counts, the rates must be strictly positive, and a system with λ2 = λ3 has no mode expansion;
     each of these narrows the conjecture, so refuting it is stronger. (3) Version 2 of the paper
     assumes that no levels are nearly degenerate. TripletConjecture has no such hypothesis, but all
-    level gaps of the witness are at least log 16, about 2.77 in units of 1/βb (O12.Witness.gap).
+    level gaps of the witness are at least log 16, about 2.77 in units of 1/βb (O12.Witness.gap;
+    this theorem is not compared by Comparator), far above the minimal gap 0.1 of the paper's
+    random sampling.
     (4) The witness uses an extreme energy scale and the effect is small; nothing is claimed about
     moderate parameters, physical realizability or robustness, which the supplement of version 2
     of the paper lists among the questions to ask of any counterexample.
 
 review:
   status: "agent-reviewed"
-  reviewers: []
+  reviewers:
+    - "Claude Code statement-review agent (claude-opus-5-6), before the proofs"
+    - "Claude Code audit agent (claude-opus-5-6), Lean 4.33.0 version"
+    - "Claude Code port-verification agent (claude-opus-5-5), Lean 4.37.1 port"
+    - "two Claude Code agents rehearsing Palomar's editorial review, documents and statement"
   notes: >-
     Checks by AI agents only (Claude Code agents other than the proving agent). Before the proofs,
     a review agent (claude-opus-5-6) compared the statement with the paper (index order, signs and
@@ -233,7 +249,11 @@ review:
     output/axioms.txt), and a verification agent (claude-opus-5-5) rebuilt the ported package from
     a fresh copy with warnings as errors, checked the axioms, replayed every module with
     leanchecker 4.37.1 (output/clean-check.txt), and compared the port with the Lean 4.33.0
-    version and the documents with their sources. No human review is claimed.
+    version and the documents with their sources. Two further agents then rehearsed Palomar's
+    editorial review; after their reports the documents were revised and two docstrings reworded,
+    and the strict build, the axiom check and a clean-room build with leanchecker replay were run
+    again on the final sources (output/build.txt, output/axioms.txt, output/replay.txt). No human
+    review is claimed.
 
 alignment:
   namespace: "O12"

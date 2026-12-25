@@ -8,7 +8,8 @@ public import Mathlib
 Avitan, Factor and Gelbwaser-Klimovsky (arXiv:2603.04567) conjectured that an `N`-level system
 relaxing under a Pauli master equation with detailed balance shows no Markovian Mpemba effect
 (Lu and Raz: `|b₂|`, as a function of the initial inverse temperature, has a maximum at some
-positive `β ≠ βb`) if every triplet of its levels violates their three-level conditions (Eq. (3)).
+`β ≠ βb`; `MpembaEffect` reads this as a local maximum at some `β > 0`) if every triplet of its
+levels violates their three-level conditions (Eq. (3)).
 This is `TripletConjecture`, OQM problem O12. A four-level system found by The Omega Institute
 (trureturing pull request #17892) refutes it. `Counterexample` says that there are four levels and
 positive rates with detailed balance, all of whose triplets violate the conditions, for which a
@@ -76,7 +77,8 @@ def ModeExpansion.slowOverlap {hN : 3 ≤ N} {E : Fin N → ℝ} {βb : ℝ} {a 
     (S : ModeExpansion hN E βb a) (β : ℝ) : ℝ := |S.b ⟨1, by omega⟩ β|
 
 /-- The Markovian Mpemba effect, by the criterion of Lu and Raz: `|b₂|`, as a function of the
-initial inverse temperature, has a maximum at some positive `β ≠ βb`. -/
+initial inverse temperature, has a maximum at some `β ≠ βb`. Here this is read as a local maximum
+(`IsLocalMax`, not necessarily strict) at some `β > 0` with `β ≠ βb`, in some mode expansion. -/
 def MpembaEffect (hN : 3 ≤ N) (E : Fin N → ℝ) (βb : ℝ) (a : Fin N → Fin N → ℝ) : Prop :=
   ∃ S : ModeExpansion hN E βb a, ∃ β, 0 < β ∧ β ≠ βb ∧ IsLocalMax S.slowOverlap β
 
